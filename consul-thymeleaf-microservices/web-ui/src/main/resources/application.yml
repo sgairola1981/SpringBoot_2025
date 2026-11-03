@@ -8,3 +8,15 @@ spring:
 app:
  gateway-url: ${GATEWAY_URL:http://localhost:8085}
  # gateway-url: ${GATEWAY_URL:http://192.168.1.101:8085}
+
+management:
+  tracing:
+    sampling:
+      probability: 1.0
+  otlp:
+    tracing:
+      endpoint: http://tempo:4318/v1/traces
+
+logging:
+  pattern:
+    correlation: "[${spring.application.name:app},%X{traceId:-},%X{spanId:-}] "
