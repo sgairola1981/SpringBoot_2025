@@ -1,0 +1,273 @@
+
+<!DOCTYPE html>
+<html lang="en"
+      xmlns:th="http://www.thymeleaf.org">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>My Profile</title>
+
+  <!-- Bootstrap -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+        rel="stylesheet">
+
+  <!-- Bootstrap Icons -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css"
+        rel="stylesheet">
+
+  <!-- Sidebar CSS -->
+  <link rel="stylesheet" th:href="@{/css/sidebar.css}">
+
+  <style>
+    body {
+        background: #f4f6f9;
+        font-family: Arial, sans-serif;
+    }
+
+    .main-content {
+        margin-left: 260px;
+        padding: 30px;
+    }
+
+    .page-header {
+        margin-bottom: 25px;
+    }
+
+    .profile-card {
+        border: none;
+        border-radius: 12px;
+        box-shadow: 0 3px 15px rgba(0, 0, 0, 0.06);
+    }
+
+    .profile-avatar {
+        width: 90px;
+        height: 90px;
+        border-radius: 50%;
+        background: #e8efff;
+        color: #3157b7;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 38px;
+        margin: 0 auto 15px;
+    }
+
+    .profile-username {
+        font-size: 22px;
+        font-weight: 600;
+    }
+
+    .section-title {
+        font-size: 18px;
+        font-weight: 600;
+        margin-bottom: 22px;
+    }
+
+    .form-label {
+        font-weight: 600;
+        color: #555;
+    }
+
+    .form-control {
+        background: #f8f9fa;
+        border-radius: 7px;
+        padding: 10px 12px;
+    }
+
+    .status-active {
+        color: #198754;
+        font-weight: 600;
+    }
+
+    .status-inactive {
+        color: #dc3545;
+        font-weight: 600;
+    }
+
+    .info-icon {
+        color: #3157b7;
+        margin-right: 8px;
+    }
+
+    @media (max-width: 768px) {
+        .main-content {
+            margin-left: 0;
+            padding: 20px 15px;
+        }
+    }
+  </style>
+</head>
+
+<body>
+
+<!-- Sidebar -->
+<div th:replace="~{fragments/sidebar :: sidebar('profile')}"></div>
+
+<!-- Main Content -->
+<div class="main-content">
+
+  <!-- Page Header -->
+  <div class="page-header">
+    <h3 class="fw-bold">
+      <i class="bi bi-person-circle me-2"></i>
+      My Profile
+    </h3>
+    <p class="text-muted mb-0">
+      View your account information and profile details.
+    </p>
+  </div>
+
+  <div class="row g-4">
+
+    <!-- Profile Summary -->
+    <div class="col-lg-4">
+
+      <div class="card profile-card">
+        <div class="card-body text-center p-4">
+
+          <div class="profile-avatar">
+            <i class="bi bi-person-fill"></i>
+          </div>
+
+          <div class="profile-username"
+               th:text="${user.username}">
+            admin
+          </div>
+
+          <div class="text-muted mb-3"
+               th:text="${user.role}">
+            ADMIN
+          </div>
+
+          <span th:if="${user.enabled}"
+                class="badge bg-success">
+                        <i class="bi bi-check-circle me-1"></i>
+                        Active Account
+                    </span>
+
+          <span th:unless="${user.enabled}"
+                class="badge bg-danger">
+                        <i class="bi bi-x-circle me-1"></i>
+                        Inactive Account
+                    </span>
+
+          <hr>
+
+          <div class="text-start">
+            <p class="mb-2">
+              <i class="bi bi-person-badge info-icon"></i>
+              <strong>User ID:</strong>
+              <span th:text="${user.id}">1</span>
+            </p>
+
+            <p class="mb-0">
+              <i class="bi bi-shield-check info-icon"></i>
+              <strong>Role:</strong>
+              <span th:text="${user.role}">ADMIN</span>
+            </p>
+          </div>
+
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Account Information -->
+    <div class="col-lg-8">
+
+      <div class="card profile-card">
+        <div class="card-body p-4">
+
+          <h5 class="section-title">
+            <i class="bi bi-person-lines-fill me-2"></i>
+            Account Information
+          </h5>
+
+          <div class="row g-3">
+
+            <div class="col-md-6">
+              <label class="form-label">User ID</label>
+              <input type="text"
+                     class="form-control"
+                     th:value="${user.id}"
+                     readonly>
+            </div>
+
+            <div class="col-md-6">
+              <label class="form-label">Username</label>
+              <input type="text"
+                     class="form-control"
+                     th:value="${user.username}"
+                     readonly>
+            </div>
+
+            <div class="col-md-6">
+              <label class="form-label">Role</label>
+              <input type="text"
+                     class="form-control"
+                     th:value="${user.role}"
+                     readonly>
+            </div>
+
+            <div class="col-md-6">
+              <label class="form-label">Account Status</label>
+              <input type="text"
+                     class="form-control"
+                     th:value="${user.enabled ? 'Active' : 'Inactive'}"
+                     readonly>
+            </div>
+
+            <div class="col-md-6">
+              <label class="form-label">Created Date</label>
+              <input type="text"
+                     class="form-control"
+                     th:value="${user.createdDate}"
+                     readonly>
+            </div>
+
+          </div>
+
+        </div>
+      </div>
+
+      <!-- Security Information -->
+      <div class="card profile-card mt-4">
+        <div class="card-body p-4">
+
+          <h5 class="section-title">
+            <i class="bi bi-shield-lock me-2"></i>
+            Security Information
+          </h5>
+
+          <div class="d-flex justify-content-between align-items-center flex-wrap gap-3">
+
+            <div>
+              <h6 class="mb-1">Password</h6>
+              <p class="text-muted mb-0">
+                Keep your account secure by changing your password regularly.
+              </p>
+            </div>
+
+            <a th:href="@{/change-password}"
+               class="btn btn-primary">
+              <i class="bi bi-key me-1"></i>
+              Change Password
+            </a>
+
+          </div>
+
+        </div>
+      </div>
+
+    </div>
+
+  </div>
+
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
+</html>

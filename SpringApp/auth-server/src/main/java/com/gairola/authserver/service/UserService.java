@@ -41,6 +41,14 @@ public class UserService {
                                 "User not found: " + id
                         ));
     }
+    public AppUser findByName(Long id) {
+
+        return repository.findById(id)
+                .orElseThrow(() ->
+                        new RuntimeException(
+                                "User not found: " + id
+                        ));
+    }
 
     // ============================
     // CREATE

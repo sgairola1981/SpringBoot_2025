@@ -1,0 +1,56 @@
+
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<body>
+
+<aside th:fragment="sidebar(activeMenu)" class="sidebar">
+
+  <div class="sidebar-brand">
+    <i class="bi bi-grid-1x2-fill"></i>
+    <span>Dashboard</span>
+  </div>
+
+  <nav class="mt-3">
+
+    <!-- Dashboard -->
+    <a th:href="@{/dashboard}"
+       th:classappend="${activeMenu == 'dashboard'} ? ' active' : ''">
+      <i class="bi bi-speedometer2"></i>
+      <span>Dashboard</span>
+    </a>
+
+    <!-- Admin Links -->
+    <div th:if="${role == 'ADMIN' or role == 'ROLE_ADMIN'}">
+
+      <a href="http://localhost:9000/admin">
+        <i class="bi bi-people"></i>
+        <span>Users</span>
+      </a>
+
+      <a href="http://localhost:9000/admin">
+        <i class="bi bi-person-gear"></i>
+        <span>Manage Users</span>
+      </a>
+
+    </div>
+
+    <!-- Reports -->
+    <a th:href="@{/reports}"
+       th:classappend="${activeMenu == 'reports'} ? ' active' : ''">
+      <i class="bi bi-bar-chart"></i>
+      <span>Reports</span>
+    </a>
+
+    <!-- Profile -->
+    <a th:href="@{/profile}"
+       th:classappend="${activeMenu == 'profile'} ? ' active' : ''">
+      <i class="bi bi-person-circle"></i>
+      <span>My Profile</span>
+    </a>
+
+  </nav>
+
+</aside>
+
+</body>
+</html>

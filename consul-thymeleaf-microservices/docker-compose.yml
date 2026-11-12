@@ -114,6 +114,22 @@ services:
     networks:
       - microservices
 
+  prometheus:
+    image: prom/prometheus:v3.5.0
+    container_name: prometheus
+    restart: unless-stopped
+    volumes:
+      - ./observability/prometheus.yml:/etc/prometheus/prometheus.yml:ro
+      - prometheus-data:/prometheus
+    command:
+      - '--config.file=/etc/prometheus/prometheus.yml'
+      - '--storage.tsdb.path=/prometheus'
+      - '--storage.tsdb.retention.time=15d'
+    ports:
+      - "9090:9090"
+    networks:
+      - microservices
+
   alloy:
     image: grafana/alloy:latest
     command:
@@ -140,3 +156,4 @@ volumes:
   tempo-data:
   loki-data:
   alloy-data:
+  prometheus-data:
