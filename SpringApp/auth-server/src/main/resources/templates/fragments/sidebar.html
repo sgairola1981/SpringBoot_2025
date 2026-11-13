@@ -42,29 +42,10 @@
 
     </a>
 
-    <a th:href="@{/reports}"
-       class="menu-link"
-       th:classappend="${activeMenu == 'reports'} ? ' active' : ''">
-
-      <i class="bi bi-bar-chart-fill"></i>
-      <span>Reports</span>
-
-    </a>
-
-    <a th:href="@{/documents}"
-       class="menu-link"
-       th:classappend="${activeMenu == 'documents'} ? ' active' : ''">
-
-      <i class="bi bi-file-earmark-text-fill"></i>
-      <span>Documents</span>
-
-    </a>
-
-
-    <!-- ADMINISTRATION -->
+       <!-- ADMINISTRATION -->
     <div class="menu-title">Administration</div>
 
-    <a th:href="@{/settings}"
+    <a th:href="@{/admin/settings}"
        class="menu-link"
        th:classappend="${activeMenu == 'settings'} ? ' active' : ''">
 
