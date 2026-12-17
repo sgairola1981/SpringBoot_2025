@@ -97,7 +97,8 @@ services:
     ports:
       - "3100:3100"
     volumes:
-      - loki-data:/loki
+      - loki-data:/lo
+      - ki
     networks:
       - microservices
 

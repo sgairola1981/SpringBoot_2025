@@ -42,6 +42,7 @@
         <option value="$PROJECT_DIR$/consul-thymeleaf-microservices/order-service/pom.xml" />
         <option value="$PROJECT_DIR$/consul-thymeleaf-microservices/payment-service/pom.xml" />
         <option value="$PROJECT_DIR$/consul-thymeleaf-microservices/web-ui/pom.xml" />
+        <option value="$PROJECT_DIR$/authratelimiter/pom.xml" />
       </list>
     </option>
   </component>

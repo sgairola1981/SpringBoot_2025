@@ -30,6 +30,7 @@
         <module name="auth-server" />
         <module name="ai" />
         <module name="wfms_Demo" />
+        <module name="authratelimiter" />
         <module name="apigateway" />
         <module name="chitchat" />
         <module name="chat" />
@@ -68,6 +69,7 @@
       <module name="api-gateway-tracing" options="-parameters" />
       <module name="apigateway" options="-parameters" />
       <module name="auth-server" options="-parameters" />
+      <module name="authratelimiter" options="-parameters" />
       <module name="booking-service" options="-parameters" />
       <module name="chat" options="-parameters" />
       <module name="chitchat" options="-parameters" />
